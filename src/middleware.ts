@@ -10,8 +10,20 @@ export async function middleware(req: NextRequest) {
   const mutates = !["GET", "HEAD", "OPTIONS"].includes(req.method);
   if (path.startsWith("/api/") && mutates) {
     const origin = req.headers.get("origin");
-    const configuredOrigin = process.env.NODE_ENV === "production" && process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : req.nextUrl.origin;
-    if ((origin && origin !== configuredOrigin) || req.headers.get("sec-fetch-site") === "cross-site") {
+    const fetchSite = req.headers.get("sec-fetch-site");
+    let configuredOrigin = req.nextUrl.origin;
+    if (process.env.NODE_ENV === "production" && process.env.SITE_URL) {
+      try {
+        configuredOrigin = new URL(process.env.SITE_URL).origin;
+      } catch {
+        // Keep the request URL as the fallback for invalid configuration.
+      }
+    }
+    // Browsers control Sec-Fetch-Site. A same-origin request remains
+    // same-origin even when a reverse proxy changes the internal URL.
+    // Older clients without Fetch Metadata retain the origin check.
+    const sameOriginBrowser = fetchSite === "same-origin" && origin !== "null";
+    if (fetchSite === "cross-site" || (!sameOriginBrowser && origin !== null && origin !== configuredOrigin)) {
       return NextResponse.json({ success: false, error: "Cross-site request rejected" }, { status: 403 });
     }
   }
