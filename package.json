@@ -19,11 +19,15 @@
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/splash-screen": "^8.0.2",
+    "@neondatabase/serverless": "^1.0.2",
+    "@opennextjs/cloudflare": "1.20.20",
+    "@prisma/adapter-neon": "6.19.0",
     "@prisma/client": "6.19.0",
     "@types/bcryptjs": "^2.4.6",
     "autoprefixer": "^10.5.4",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
+    "diff": "9.0.0",
     "firebase": "^12.18.0",
     "jose": "^6.2.12",
     "lucide-react": "^0.475.0",
@@ -33,10 +37,7 @@
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zustand": "^5.0.3",
-    "@prisma/adapter-neon": "6.19.0",
-    "@neondatabase/serverless": "^1.0.2",
-    "@opennextjs/cloudflare": "1.20.20"
+    "zustand": "^5.0.3"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
